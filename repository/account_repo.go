@@ -7,7 +7,6 @@ import (
 	"github.com/banking-superapp/accounts-service/model"
 	"go.mongodb.org/mongo-driver/v2/bson"
 	"go.mongodb.org/mongo-driver/v2/mongo"
-	"go.mongodb.org/mongo-driver/v2/mongo/options"
 )
 
 type AccountRepo interface {
@@ -69,7 +68,6 @@ func (r *accountRepo) UpdateMask(ctx context.Context, id bson.ObjectID, masked b
 	_, err := r.col.UpdateOne(ctx,
 		bson.M{"_id": id},
 		bson.M{"$set": bson.M{"masked": masked, "updated_at": time.Now()}},
-		options.Update(),
 	)
 	return err
 }
